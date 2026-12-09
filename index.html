@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Big Picture</title>
+<meta name="claude:search" content="A step-by-step picture story of a student data structures mini project, from the problem to the final hand-in. Nine illustrated screens, one at a time: the rural power problem, a 500-row data file, a hashed login, the program menu, a linked list, a tree, a graph, the final plan and what to submit. Swipe or click Next, like a short visual storyboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm picture book, one idea per screen, almost no words.
+   IDEA: a storyboard you flip through, start to finish, like the program running.
+   PICTURE: one big drawing per screen (grid, table, lock, menu, list, tree, map, result, files).
+   COLOUR and TYPE: white sheet, ink, electric blue for power, signal orange for "problem/now"; Archivo + Source Sans 3.
+   LAYOUT: top progress dots, one card at a time in a snap scroller, Back / Next at the bottom. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1420);--ink:light-dark(#14181f,#e8ecf3);--mut:light-dark(#5b6575,#9aa6b8);--line:light-dark(#d5dbe5,#2a3448);--panel:light-dark(#f2f5fa,#162033);--blue:light-dark(#1f5fd1,#5b93ff);--org:#ff6a13;--ok:light-dark(#127a4a,#3ccf8e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,system-ui,sans-serif;line-height:1.06;text-wrap:balance;margin:0}
+button{font:600 17px "Source Sans 3",sans-serif;min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
+button.go{background:var(--blue);color:#fff}button:disabled{opacity:.35;cursor:default}button:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{padding:18px max(4vw,16px) 6px;max-width:1100px;margin:0 auto}
+.top h1{font-size:clamp(26px,4vw,40px)}
+.dots{display:flex;gap:6px;margin-top:14px}.dot{flex:1;height:8px;border-radius:9px;background:var(--line);border:0;padding:0;min-height:0;cursor:pointer}.dot.on{background:var(--blue)}.dot.now{background:var(--org)}
+.lbl{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-top:6px}
+</style>
+<header class="top">
+<h1>The whole mini project, start to end</h1>
+<div class="dots" id="dots" role="tablist" aria-label="Steps"></div>
+<div class="lbl"><span>Start: the problem</span><span id="where">Step 1 of 11</span><span>End: hand in</span></div>
+</header>
+
+<style>
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;max-width:1100px;margin:0 auto;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;scroll-snap-align:start;padding:10px max(4vw,16px) 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.pic{background:var(--panel);border-radius:22px;aspect-ratio:4/3;display:grid;place-items:center;padding:14px;overflow:hidden}
+.pic svg{width:100%;height:100%}
+.say .n{font:800 15px Archivo,sans-serif;color:var(--org);margin-bottom:8px}
+.say h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:14px}
+.say p{margin:0 0 10px;font-size:19px;max-width:30ch}.say .m{color:var(--mut);font-size:15px}
+@media(max-width:700px){.card{grid-template-columns:minmax(0,1fr);gap:14px}.say p{max-width:none}}
+svg text{font-family:"Source Sans 3",sans-serif}
+.nav{display:flex;justify-content:space-between;gap:10px;max-width:1100px;margin:18px auto 30px;padding:0 max(4vw,16px)}
+</style>
+<main class="deck" id="deck">
+
+<section class="card"><div class="pic"><svg viewBox="0 0 400 300" aria-label="Power grid reaching a town but not a far longhouse">
+<rect x="0" y="230" width="400" height="70" fill="var(--line)"/>
+<rect x="20" y="150" width="50" height="80" rx="4" fill="var(--blue)"/><rect x="30" y="120" width="12" height="35" fill="var(--blue)"/><rect x="48" y="128" width="12" height="27" fill="var(--blue)"/>
+<text x="45" y="250" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">Power station</text>
+<g stroke="var(--ink)" stroke-width="3" fill="none"><path d="M110 230l12-90 12 90M114 200h16M117 170h10"/><path d="M190 230l12-90 12 90M194 200h16M197 170h10"/></g>
+<path d="M60 135Q91 155 122 142Q162 160 202 142Q240 160 265 175" stroke="var(--blue)" stroke-width="2.5" fill="none"/>
+<text x="160" y="125" text-anchor="middle" font-size="12" font-weight="600" fill="var(--blue)">275 kV line</text>
+<rect x="250" y="175" width="34" height="30" rx="3" fill="var(--bg)" stroke="var(--blue)" stroke-width="3"/><text x="262" y="268" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">Substation</text>
+<path d="M284 190Q300 205 312 212" stroke="var(--blue)" stroke-width="2" fill="none"/>
+<g><rect x="305" y="205" width="40" height="22" fill="#ffd36b"/><path d="M300 207l25-18 25 18" fill="none" stroke="var(--ink)" stroke-width="3"/></g>
+<text x="330" y="250" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ok)">town has power</text>
+<g><rect x="318" y="80" width="70" height="22" fill="var(--bg)" stroke="var(--org)" stroke-width="2.5"/><path d="M312 82l41-20 41 20" fill="none" stroke="var(--org)" stroke-width="3"/>
+<rect x="336" y="112" width="34" height="22" rx="4" fill="var(--org)"/><text x="353" y="127" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">GEN</text>
+<path d="M366 110c4-8-4-10 0-18M372 108c4-8-4-10 0-18" stroke="var(--mut)" stroke-width="2" fill="none"/></g>
+<text x="350" y="40" text-anchor="middle" font-size="12" font-weight="600" fill="var(--org)">far longhouse</text><text x="350" y="54" text-anchor="middle" font-size="11" fill="var(--org)">diesel generator</text>
+<path d="M290 160Q320 140 340 125" stroke="var(--org)" stroke-width="2" stroke-dasharray="5 5" fill="none"/><text x="296" y="162" font-size="20" font-weight="800" fill="var(--org)">?</text>
+</svg></div>
+<div class="say"><div class="n">STEP 1 · THE PROBLEM</div><h2>Far longhouses have no grid line</h2><p>So each one runs its <b>own diesel generator</b>: costly fuel by boat, smoke, light only a few hours.</p><p class="m">Diesel used depends on the load, not the distance.</p></div></section>
+
+<section class="card"><div class="pic"><svg viewBox="0 0 400 300" aria-label="Grid line cost against solar hybrid cost">
+<path d="M200 60v170M120 230h160" stroke="var(--ink)" stroke-width="4"/><path d="M70 90h260" stroke="var(--ink)" stroke-width="4"/><circle cx="200" cy="90" r="7" fill="var(--ink)"/>
+<path d="M90 90l-30 60h60zM310 90l-30 60h60z" fill="none" stroke="var(--mut)" stroke-width="2"/>
+<rect x="30" y="150" width="120" height="46" rx="8" fill="var(--blue)"/><text x="90" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Grid line</text><text x="90" y="187" text-anchor="middle" font-size="12" fill="#fff">km × RM per km</text>
+<rect x="250" y="150" width="120" height="46" rx="8" fill="#ffd36b"/><text x="310" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="#3a2a00">Solar hybrid</text><text x="310" y="187" text-anchor="middle" font-size="12" fill="#3a2a00">load × RM per kW</text>
+<text x="200" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="var(--org)">pick the cheaper one</text>
+<g font-size="13" font-weight="600"><text x="30" y="262" fill="var(--ink)">LH233 · 3 km to a line</text><text x="30" y="282" fill="var(--blue)">→ grid line</text>
+<text x="225" y="262" fill="var(--ink)">LH455 · 48 km away</text><text x="225" y="282" fill="#c77700">→ solar hybrid</text></g>
+</svg></div>
+<div class="say"><div class="n">STEP 2 · THE DECISION</div><h2>Grid line or solar hybrid?</h2><p>A line costs more the further it goes. Solar costs more the bigger the load. Choose the cheaper.</p><p class="m">Either way, the diesel generator is switched off: that is the saving.</p></div></section>
+
+<section class="card"><div class="pic"><svg viewBox="0 0 400 300" aria-label="A data file with 500 rows">
+<rect x="70" y="30" width="260" height="240" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+<rect x="70" y="30" width="260" height="34" rx="10" fill="var(--blue)"/><text x="200" y="53" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">longhouses.csv</text>
+<g font-size="13" fill="var(--ink)"><text x="84" y="88" font-weight="700">ID</text><text x="140" y="88" font-weight="700">Longhouse</text><text x="250" y="88" font-weight="700">Load</text><text x="295" y="88" font-weight="700">km</text>
+<text x="84" y="114">LH001</text><text x="140" y="114">Rh Unggang</text><text x="250" y="114">77</text><text x="295" y="114">44</text>
+<text x="84" y="140">LH002</text><text x="140" y="140">Rh Mawang</text><text x="250" y="140">165</text><text x="295" y="140">34</text>
+<text x="84" y="166">LH003</text><text x="140" y="166">Rh Rentap</text><text x="250" y="166">249</text><text x="295" y="166">24</text></g>
+<g fill="var(--mut)"><circle cx="200" cy="190" r="3"/><circle cx="200" cy="203" r="3"/><circle cx="200" cy="216" r="3"/></g>
+<text x="84" y="250" font-size="13" fill="var(--ink)">LH500</text><text x="140" y="250" font-size="13" fill="var(--ink)">Rh Lang</text><text x="250" y="250" font-size="13" fill="var(--ink)">171</text><text x="295" y="250" font-size="13" fill="var(--ink)">5</text>
+<rect x="300" y="8" width="86" height="40" rx="20" fill="var(--org)"/><text x="343" y="33" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">500 rows</text>
+</svg></div>
+<div class="say"><div class="n">STEP 3 · THE DATA</div><h2>One file, 500 longhouses</h2><p>One row = one longhouse. The program reads it when it starts.</p><p class="m">Sample rows, made up.</p></div></section>
+
+<section class="card"><div class="pic"><svg viewBox="0 0 400 300" aria-label="Password turned into a hash and matched">
+<rect x="30" y="110" width="100" height="44" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="80" y="138" text-anchor="middle" font-size="16" fill="var(--ink)">••••••••</text>
+<text x="80" y="176" text-anchor="middle" font-size="13" fill="var(--mut)">password</text>
+<path d="M135 132h40" stroke="var(--ink)" stroke-width="3"/><path d="M170 124l10 8-10 8" fill="none" stroke="var(--ink)" stroke-width="3"/>
+<rect x="185" y="108" width="80" height="48" rx="10" fill="var(--blue)"/><text x="225" y="138" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">SHA-256</text>
+<path d="M270 132h20" stroke="var(--ink)" stroke-width="3"/><path d="M285 124l10 8-10 8" fill="none" stroke="var(--ink)" stroke-width="3"/>
+<text x="345" y="125" text-anchor="middle" font-size="13" font-family="JetBrains Mono" fill="var(--blue)">1ba1c6d4</text><text x="345" y="142" text-anchor="middle" font-size="13" font-family="JetBrains Mono" fill="var(--blue)">…e5c44f</text>
+<text x="345" y="176" text-anchor="middle" font-size="13" fill="var(--mut)">hash</text>
+<rect x="160" y="200" width="80" height="62" rx="10" fill="var(--ok)"/><path d="M175 200v-14a25 25 0 0 1 50 0v14" fill="none" stroke="var(--ok)" stroke-width="7"/><path d="M182 232l12 12 24-24" fill="none" stroke="#fff" stroke-width="6"/>
+<text x="200" y="285" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ok)">matches the saved hash: let in</text>
+<rect x="150" y="30" width="100" height="40" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><text x="200" y="56" text-anchor="middle" font-size="14" fill="var(--ink)">admin: engineer</text>
+</svg></div>
+<div class="say"><div class="n">STEP 4 · LOG IN</div><h2>Only one admin: the engineer</h2><p>The password is saved as a hash, never as plain text.</p><p class="m">Built by the whole team.</p></div></section>
+
+<section class="card"><div class="pic"><svg viewBox="0 0 400 300" aria-label="Terminal main menu">
+<rect x="30" y="30" width="340" height="240" rx="12" fill="#1e1e1e"/><rect x="30" y="30" width="340" height="28" rx="12" fill="#3c3c3c"/>
+<circle cx="50" cy="44" r="6" fill="#ff5f56"/><circle cx="70" cy="44" r="6" fill="#ffbd2e"/><circle cx="90" cy="44" r="6" fill="#27c93f"/>
+<g font-family="JetBrains Mono" font-size="14" fill="#d4d4d4"><text x="50" y="88" fill="#ffd866">RURAL POWER PLANNER</text>
+<text x="50" y="118">Login OK. Welcome, admin</text><text x="50" y="150">1. Task 1: Longhouse list</text><text x="50" y="174">2. Task 2: Network tree</text><text x="50" y="198">3. Task 3: Cable map</text><text x="50" y="222">0. Exit</text>
+<text x="50" y="252" fill="#a9dc76">Choose: _</text></g>
+</svg></div>
+<div class="say"><div class="n">STEP 5 · THE MENU</div><h2>One program, three choices</h2><p>The same 500 longhouses, seen three ways.</p></div></section>
+
+<section class="card"><div class="pic"><svg viewBox="0 0 400 300" aria-label="Linked list of longhouses sorted by diesel">
+<text x="20" y="40" font-size="14" font-weight="700" fill="var(--ink)">Sorted: most diesel first</text>
+<g id="ll"></g>
+<text x="20" y="250" font-size="13" fill="var(--mut)">head → … → NONE (all 500)</text>
+<g font-size="13" font-weight="600"><rect x="20" y="262" width="62" height="26" rx="13" fill="var(--blue)"/><text x="51" y="279" text-anchor="middle" fill="#fff">add</text>
+<rect x="90" y="262" width="70" height="26" rx="13" fill="var(--blue)"/><text x="125" y="279" text-anchor="middle" fill="#fff">delete</text>
+<rect x="168" y="262" width="58" height="26" rx="13" fill="var(--org)"/><text x="197" y="279" text-anchor="middle" fill="#fff">sort</text></g>
+</svg></div>
+<div class="say"><div class="n">STEP 6 · TASK 1 · MEMBER 1</div><h2>Linked list</h2><p>Add or remove longhouses, then sort to find who burns the most diesel.</p></div></section>
+
+<section class="card"><div class="pic"><svg viewBox="0 0 400 300" aria-label="Tree from substation to feeders to longhouses">
+<g stroke="var(--mut)" stroke-width="2.5"><path d="M200 55L110 130M200 55L290 130M110 140L60 220M110 140L150 220M290 140L250 220M290 140L340 220"/></g>
+<rect x="140" y="30" width="120" height="38" rx="8" fill="var(--blue)"/><text x="200" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Substation 275 kV</text>
+<rect x="60" y="120" width="100" height="34" rx="8" fill="var(--bg)" stroke="var(--blue)" stroke-width="2.5"/><text x="110" y="142" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">33 kV feeder A</text>
+<rect x="240" y="120" width="100" height="34" rx="8" fill="var(--bg)" stroke="var(--blue)" stroke-width="2.5"/><text x="290" y="142" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">33 kV feeder B</text>
+<g font-size="12" font-weight="600"><circle cx="60" cy="230" r="20" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="60" y="234" text-anchor="middle" fill="var(--ink)">LH012</text>
+<circle cx="150" cy="230" r="20" fill="var(--org)"/><text x="150" y="234" text-anchor="middle" fill="#fff">LH210</text>
+<circle cx="250" cy="230" r="20" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="250" y="234" text-anchor="middle" fill="var(--ink)">LH087</text>
+<circle cx="340" cy="230" r="20" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="340" y="234" text-anchor="middle" fill="var(--ink)">LH455</text></g>
+<text x="150" y="275" text-anchor="middle" font-size="13" font-weight="600" fill="var(--org)">found in 3 steps</text>
+<path d="M200 70l-80 58M115 158l32 50" stroke="var(--org)" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+</svg></div>
+<div class="say"><div class="n">STEP 7 · TASK 2 · MEMBER 2</div><h2>Tree</h2><p>Substation → feeder → longhouse. Walk it 3 ways and search fast.</p></div></section>
+
+<section class="card"><div class="pic"><svg viewBox="0 0 400 300" aria-label="Map graph with cheapest cable network and solar sites">
+<g id="map"></g>
+<g font-size="12" font-weight="600"><rect x="14" y="262" width="14" height="5" fill="var(--blue)"/><text x="34" y="268" fill="var(--ink)">new grid line</text>
+<circle cx="136" cy="265" r="6" fill="#ffd36b" stroke="var(--org)" stroke-width="2"/><text x="148" y="269" fill="var(--ink)">solar hybrid (too far)</text></g>
+</svg></div>
+<div class="say"><div class="n">STEP 8 · TASK 3 · MEMBER 3</div><h2>Graph</h2><p>Distance means to the <b>nearest line</b>, not only the substation. A “far” longhouse may be 3 km from a neighbour.</p><p class="m">BFS, DFS, Dijkstra, Prim, Kruskal.</p></div></section>
+
+<section class="card"><div class="pic"><svg viewBox="0 0 400 300" aria-label="Final plan summary">
+<rect x="20" y="30" width="170" height="110" rx="14" fill="var(--blue)"/><text x="105" y="88" text-anchor="middle" font-size="40" font-weight="800" fill="#fff" font-family="Archivo">412</text><text x="105" y="116" text-anchor="middle" font-size="14" fill="#fff">recommend grid</text>
+<rect x="210" y="30" width="170" height="110" rx="14" fill="#ffd36b"/><text x="295" y="88" text-anchor="middle" font-size="40" font-weight="800" fill="#3a2a00" font-family="Archivo">88</text><text x="295" y="116" text-anchor="middle" font-size="14" fill="#3a2a00">recommend solar</text>
+<rect x="20" y="160" width="170" height="110" rx="14" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><text x="105" y="218" text-anchor="middle" font-size="34" font-weight="800" fill="var(--ink)" font-family="Archivo">1,240</text><text x="105" y="246" text-anchor="middle" font-size="14" fill="var(--mut)">km of new line</text>
+<rect x="210" y="160" width="170" height="110" rx="14" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><text x="295" y="218" text-anchor="middle" font-size="34" font-weight="800" fill="var(--ok)" font-family="Archivo">−21,000</text><text x="295" y="246" text-anchor="middle" font-size="14" fill="var(--mut)">litres diesel / day</text>
+</svg></div>
+<div class="say"><div class="n">STEP 9 · THE ANSWER</div><h2>The system recommends, the engineer approves</h2><p>Who gets grid, who gets solar, how much line, how much diesel saved.</p><p class="m">Example numbers only.</p></div></section>
+
+<section class="card"><div class="pic"><svg viewBox="0 0 400 300" aria-label="Three team members and their tasks">
+<g id="team"></g>
+<rect x="40" y="226" width="320" height="50" rx="12" fill="var(--blue)"/><text x="200" y="247" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Together</text><text x="200" y="266" text-anchor="middle" font-size="13" fill="#fff">data file · hashed login · menu · report · 2 videos</text>
+</svg></div>
+<div class="say"><div class="n">STEP 10 · THE TEAM</div><h2>One task each, one program together</h2><p>Each member owns one task and explains it in the videos.</p><p class="m">Marks are given per person, for your own task.</p></div></section>
+
+<section class="card"><div class="pic"><svg viewBox="0 0 400 300" aria-label="Files to hand in">
+<g font-size="13" font-weight="700">
+<rect x="25" y="40" width="100" height="120" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="75" y="105" text-anchor="middle" font-size="22" fill="var(--blue)">.py</text><text x="75" y="185" text-anchor="middle" fill="var(--ink)">Program</text>
+<rect x="150" y="40" width="100" height="120" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="200" y="105" text-anchor="middle" font-size="22" fill="var(--org)">PDF</text><text x="200" y="185" text-anchor="middle" fill="var(--ink)">Report</text>
+<rect x="275" y="40" width="100" height="120" rx="10" fill="var(--ink)"/><path d="M312 80l30 20-30 20z" fill="var(--bg)"/><text x="325" y="185" text-anchor="middle" fill="var(--ink)">2 videos</text>
+<rect x="85" y="205" width="230" height="44" rx="10" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/><text x="200" y="232" text-anchor="middle" fill="var(--ink)">Rubric + checklist (line numbers)</text></g>
+<text x="200" y="285" text-anchor="middle" font-size="15" font-weight="800" fill="var(--org)">UFUTURE · Sun 10 Jan 2027, 11.59 pm</text>
+</svg></div>
+<div class="say"><div class="n">STEP 11 · THE END</div><h2>Hand it in</h2><p>Code, report, two videos with everyone on camera, rubric and checklist.</p></div></section>
+
+</main>
+<nav class="nav"><button id="prev">← Back</button><button class="go" id="next">Next →</button></nav>
+
+<script>
+{
+const deck=document.getElementById("deck"),cards=[...deck.children],dots=document.getElementById("dots");
+dots.innerHTML=cards.map((_,i)=>`<button class="dot" role="tab" aria-label="Step ${i+1}"></button>`).join("");
+const db=[...dots.children];let cur=0;
+const show=i=>{cur=Math.max(0,Math.min(cards.length-1,i));cards[cur].scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"});};
+const mark=()=>{db.forEach((d,i)=>{d.className="dot"+(i<cur?" on":"")+(i===cur?" now":"")});document.getElementById("where").textContent=`Step ${cur+1} of ${cards.length}`;document.getElementById("prev").disabled=cur===0;const n=document.getElementById("next");n.disabled=cur===cards.length-1;n.textContent=cur===cards.length-1?"Done":"Next →"};
+db.forEach((d,i)=>d.addEventListener("click",()=>show(i)));
+document.getElementById("prev").addEventListener("click",()=>show(cur-1));document.getElementById("next").addEventListener("click",()=>show(cur+1));
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){cur=cards.indexOf(e.target);mark()}}),{root:deck,threshold:[.6]});
+cards.forEach(c=>io.observe(c));mark();
+
+/* step 5: list nodes */
+const L=[["LH233","109 L"],["LH041","96 L"],["LH388","90 L"],["LH117","84 L"]];
+document.getElementById("ll").innerHTML=L.map(([id,v],i)=>{const y=60+i*44;return`<rect x="20" y="${y}" width="150" height="34" rx="8" fill="${i===0?"#ff6a13":"var(--bg)"}" stroke="${i===0?"#ff6a13":"var(--ink)"}" stroke-width="2.5"/><text x="34" y="${y+22}" font-size="14" font-weight="700" fill="${i===0?"#fff":"var(--ink)"}">${id}</text><text x="160" y="${y+22}" text-anchor="end" font-size="14" fill="${i===0?"#fff":"var(--mut)"}">${v}</text>`+(i<3?`<path d="M95 ${y+34}v10" stroke="var(--ink)" stroke-width="2.5"/>`:"")}).join("")+
+`<text x="200" y="82" font-size="13" fill="var(--org)" font-weight="700">← biggest diesel user</text><text x="200" y="100" font-size="13" fill="var(--mut)">top of the list</text>`;
+
+/* team */
+const tm=[["Member 1","Task 1","Linked list","add · delete · sort"],["Member 2","Task 2","Tree","3 traversals · search"],["Member 3","Task 3","Graph","BFS · DFS · 3 greedy"]];
+document.getElementById("team").innerHTML=tm.map(([m,t,d,o],i)=>{const x=70+i*130;return`<circle cx="${x}" cy="45" r="20" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><path d="M${x-30} 105a30 30 0 0 1 60 0z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="${x}" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${m}</text><rect x="${x-55}" y="138" width="110" height="74" rx="10" fill="var(--bg)" stroke="var(--blue)" stroke-width="2.5"/><text x="${x}" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="var(--org)">${t}</text><text x="${x}" y="180" text-anchor="middle" font-size="15" font-weight="800" fill="var(--blue)">${d}</text><text x="${x}" y="200" text-anchor="middle" font-size="11" fill="var(--mut)">${o}</text>`}).join("");
+/* step 7: map */
+const P={S:[50,140],A:[120,70],B:[130,200],C:[200,130],D:[215,50],E:[260,210],F:[290,95],G:[360,50],H:[370,200]};
+const E=[["S","A",1],["S","B",1],["A","C",1],["B","C",0],["A","D",1],["C","F",1],["C","E",1],["D","F",0],["B","E",0],["F","G",1],["E","H",0]];
+const solar=new Set(["H"]);
+let s=E.map(([a,b,on])=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="${on?"var(--blue)":"var(--line)"}" stroke-width="${on?5:2}" ${on?"":'stroke-dasharray="5 5"'}/>`).join("");
+s+=`<text x="330" y="30" font-size="11" font-weight="600" fill="var(--blue)">far, but near F</text>`;
+s+=Object.entries(P).map(([k,[x,y]])=>k==="S"?`<rect x="${x-18}" y="${y-18}" width="36" height="36" rx="6" fill="var(--blue)"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">SUB</text>`:`<circle cx="${x}" cy="${y}" r="14" fill="${solar.has(k)?"#ffd36b":"var(--bg)"}" stroke="${solar.has(k)?"#ff6a13":"var(--blue)"}" stroke-width="3"/>`).join("");
+document.getElementById("map").innerHTML=s;
+}
+</script>
+</body></html>
